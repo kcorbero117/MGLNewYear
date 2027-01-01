@@ -1,0 +1,456 @@
+import html
+import streamlit as st
+import streamlit.components.v1 as components
+
+st.set_page_config(
+    page_title="New Year 2027 • Access Terminal",
+    page_icon="⚡",
+    layout="centered",
+    initial_sidebar_state="collapsed",
+)
+
+# ==========================================
+# PENGATURAN LAGU YOUTUBE & DATA TEMAN
+# ==========================================
+YOUTUBE_VIDEO_ID = "https://youtu.be/qSpMIP3V-Cc?si=j_3Y62KkGdiuNT6v"
+
+# LIST TEMAN "password": {"nama": "Ganendra", "codename": "ABAH JAPING", "alias": ["nickname/password lain"]},
+FRIENDS = {
+    "ganendra": {"nama": "Ganendra", "codename": "ABAH JAPING", "alias": ["abah gahol", "abah"]},
+    "yeven": {"nama": "Yeven", "codename": "BONTOT LNGSOHT", "alias": ["bontot lngsoht", "yepeng", "lui"]},
+    "ele": {"nama": "Electra", "codename": "ADEK ELE", "alias": ["adek ele"]},
+}
+
+
+def find_user(raw_input):
+    cleaned = raw_input.strip().lower()
+    if not cleaned:
+        return None
+    for key, data in FRIENDS.items():
+        aliases = [a.strip().lower() for a in data.get("alias", [])]
+        if cleaned == key or cleaned in aliases:
+            return key
+    return None
+
+
+def play_hidden_youtube(video_id):
+    vid = (video_id or "").strip()
+    if not vid or vid == "https://youtu.be/qSpMIP3V-Cc?si=j_3Y62KkGdiuNT6v":
+        return
+    safe_vid = html.escape(vid, quote=True)
+    # playlist=ID wajib ada biar video tunggal YouTube beneran loop
+    embed_url = (
+        f"https://www.youtube.com/embed/{safe_vid}"
+        f"?autoplay=1&loop=1&playlist={safe_vid}"
+        f"&controls=0&modestbranding=1&rel=0&playsinline=1&disablekb=1"
+    )
+    components.html(
+        f"""
+        <iframe
+            width="0"
+            height="0"
+            src="{embed_url}"
+            title="bg-music"
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            style="border:0;width:0;height:0;opacity:0;pointer-events:none;">
+        </iframe>
+        """,
+        height=0,
+        width=0,
+    )
+
+
+# ==========================================
+# CSS KHUSUS HP (AVENGERS / STARK TERMINAL)
+# ==========================================
+st.markdown(
+    """
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Rajdhani:wght@600;700&display=swap');
+
+    .stApp,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"],
+    [data-testid="stHeader"] {
+        background:
+            radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.18) 0%, transparent 55%),
+            linear-gradient(180deg, #04070F 0%, #070D1B 60%, #03050A 100%) !important;
+        color: #E2E8F0 !important;
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Pola grid tipis ala HUD (ringan, murni CSS) */
+    .hud-grid {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image:
+            linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+        background-size: 28px 28px;
+        contain: strict;
+    }
+
+    #MainMenu, footer, header, [data-testid="stToolbar"] {
+        visibility: hidden !important;
+        height: 0 !important;
+    }
+
+    /* Sembunyikan ruang kosong iframe YouTube (tetap dirender biar audio nggak kepotong) */
+    div[data-testid="stElementContainer"]:has(iframe[height="0"]),
+    div.element-container:has(iframe[height="0"]) {
+        position: fixed !important;
+        bottom: -200px !important;
+        left: -200px !important;
+        width: 0 !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    /* Ukuran layar HP */
+    .block-container {
+        position: relative;
+        z-index: 1;
+        width: 100% !important;
+        max-width: 430px !important;
+        padding: 2.4rem 1.2rem 3rem 1.2rem !important;
+        margin: 0 auto !important;
+    }
+
+    /* Panel header HUD */
+    .hud-card {
+        position: relative;
+        background: rgba(10, 18, 36, 0.82);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        border-radius: 14px;
+        padding: 1.8rem 1.35rem 1.5rem 1.35rem;
+        text-align: center;
+        box-shadow: 0 0 28px rgba(14, 165, 233, 0.12), inset 0 0 18px rgba(14, 165, 233, 0.05);
+        margin-bottom: 0.4rem;
+    }
+    /* Aksen siku pojok kiri-atas & kanan-bawah */
+    .hud-card::before,
+    .hud-card::after {
+        content: "";
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        border-color: #38BDF8;
+        border-style: solid;
+        pointer-events: none;
+    }
+    .hud-card::before {
+        top: -1px;
+        left: -1px;
+        border-width: 2.5px 0 0 2.5px;
+        border-radius: 14px 0 0 0;
+    }
+    .hud-card::after {
+        bottom: -1px;
+        right: -1px;
+        border-width: 0 2.5px 2.5px 0;
+        border-radius: 0 0 14px 0;
+    }
+
+    /* Ikon Arc Reactor SVG */
+    .arc-wrap {
+        width: 74px;
+        height: 74px;
+        margin: 0 auto 1rem auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .arc-spin {
+        animation: arcRotate 14s linear infinite;
+        transform-origin: center;
+        will-change: transform;
+    }
+    @keyframes arcRotate {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+    }
+
+    .hud-badge {
+        display: inline-block;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #7DD3FC !important;
+        background: rgba(14, 165, 233, 0.12);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        margin-bottom: 0.75rem;
+    }
+    .hud-badge.granted {
+        color: #6EE7B7 !important;
+        background: rgba(16, 185, 129, 0.12);
+        border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .hud-title {
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 2.25rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #F8FAFC !important;
+        line-height: 1.08;
+        margin: 0 0 0.45rem 0;
+        text-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+    .hud-sub {
+        font-size: 0.78rem;
+        color: #94A3B8 !important;
+        letter-spacing: 0.04em;
+        line-height: 1.55;
+        margin: 0;
+    }
+    .hud-meta {
+        margin-top: 1.1rem;
+        padding-top: 0.85rem;
+        border-top: 1px dashed rgba(56, 189, 248, 0.25);
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.68rem;
+        color: #64748B;
+        letter-spacing: 0.08em;
+    }
+    .hud-dot {
+        color: #38BDF8;
+    }
+
+    /* Panel form terminal */
+    [data-testid="stForm"] {
+        background: rgba(10, 18, 36, 0.82) !important;
+        border: 1px solid rgba(56, 189, 248, 0.3) !important;
+        border-radius: 14px !important;
+        padding: 1.25rem 1.2rem 1.2rem 1.2rem !important;
+        box-shadow: 0 0 24px rgba(14, 165, 233, 0.08) !important;
+    }
+
+    [data-testid="stTextInput"] label p {
+        font-family: 'JetBrains Mono', monospace !important;
+        font-size: 0.74rem !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.12em !important;
+        text-transform: uppercase !important;
+        color: #7DD3FC !important;
+        margin-bottom: 0.35rem !important;
+    }
+
+        /* Paksa semua wrapper kotak input jadi gelap & hilangkan border merah */
+    [data-testid="stTextInput"] [data-testid="stTextInputRootElement"],
+    [data-testid="stTextInput"] div[data-baseweb="input"] {
+        background-color: #050A15 !important;
+        border: 1px solid rgba(56, 189, 248, 0.45) !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+    }
+    [data-testid="stTextInput"] [data-testid="stTextInputRootElement"]:focus-within,
+    [data-testid="stTextInput"] div[data-baseweb="input"]:focus-within {
+        border-color: #38BDF8 !important;
+        box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22) !important;
+    }
+    [data-testid="stTextInput"] div[data-baseweb="base-input"],
+    [data-testid="stTextInput"] div:has(> input),
+    [data-testid="stTextInput"] div:has(> div > input) {
+        background-color: #050A15 !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    [data-testid="stTextInput"] input {
+        font-family: 'JetBrains Mono', monospace !important;
+        background-color: #050A15 !important;
+        color: #F0F9FF !important;
+        -webkit-text-fill-color: #F0F9FF !important;
+        caret-color: #38BDF8 !important;
+        border: none !important;
+        font-size: 0.92rem !important;
+        letter-spacing: 0.08em !important;
+        padding: 0.7rem 0.85rem !important;
+        color-scheme: dark !important;
+    }
+    [data-testid="stTextInput"] input::placeholder {
+        color: #64748B !important;
+        -webkit-text-fill-color: #64748B !important;
+        letter-spacing: 0.03em !important;
+    }
+    /* Cegah autofill Chrome/Edge bikin kotak balik putih */
+    [data-testid="stTextInput"] input:-webkit-autofill,
+    [data-testid="stTextInput"] input:-webkit-autofill:hover,
+    [data-testid="stTextInput"] input:-webkit-autofill:focus {
+        -webkit-text-fill-color: #F0F9FF !important;
+        -webkit-box-shadow: 0 0 0 1000px #050A15 inset !important;
+        caret-color: #38BDF8 !important;
+    }
+    /* Hilangkan ikon mata dobel bawaan Edge/Windows */
+    [data-testid="stTextInput"] input::-ms-reveal,
+    [data-testid="stTextInput"] input::-ms-clear {
+        display: none !important;
+    }
+    [data-testid="stTextInput"] div:has(> button),
+    [data-testid="stTextInput"] button,
+    [data-testid="stTextInput"] button:hover {
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    [data-testid="stTextInput"] button svg {
+        fill: #7DD3FC !important;
+        color: #7DD3FC !important;
+    }
+    [data-testid="InputInstructions"] {
+        display: none !important;
+    }
+
+    /* Tombol authenticate / logout */
+    div.stFormSubmitButton > button,
+    div.stButton > button {
+        width: 100% !important;
+        background: linear-gradient(90deg, #0284C7 0%, #38BDF8 100%) !important;
+        border: none !important;
+        border-radius: 8px !important;
+        padding: 0.68rem 1rem !important;
+        margin-top: 0.35rem !important;
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.3) !important;
+        transition: opacity 0.15s ease;
+    }
+    div.stFormSubmitButton > button p,
+    div.stButton > button p {
+        font-family: 'Rajdhani', sans-serif !important;
+        font-size: 1.08rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.14em !important;
+        text-transform: uppercase !important;
+        color: #030712 !important;
+        margin: 0 !important;
+    }
+    div.stFormSubmitButton > button:hover,
+    div.stButton > button:hover {
+        opacity: 0.9;
+    }
+
+    /* Versi tombol sekunder untuk Switch User */
+    .btn-ghost div.stButton > button {
+        background: transparent !important;
+        border: 1px solid rgba(56, 189, 248, 0.4) !important;
+        box-shadow: none !important;
+    }
+    .btn-ghost div.stButton > button p {
+        color: #7DD3FC !important;
+    }
+
+    [data-testid="stAlert"] {
+        border-radius: 8px !important;
+        margin-top: 0.75rem !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* Home screen greeting */
+    .welcome-name {
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 2.15rem;
+        font-weight: 700;
+        color: #F8FAFC !important;
+        line-height: 1.15;
+        margin: 0.2rem 0 0.6rem 0;
+        text-shadow: 0 0 18px rgba(52, 211, 153, 0.3);
+    }
+    .welcome-accent {
+        color: #38BDF8;
+    }
+</style>
+<div class="hud-grid"></div>
+""",
+    unsafe_allow_html=True,
+)
+
+# Audio YouTube ditaruh di luar if/else biar nggak ke-reset pas pindah halaman
+play_hidden_youtube(YOUTUBE_VIDEO_ID)
+
+if "current_user" not in st.session_state:
+    st.session_state.current_user = None
+
+# ==========================================
+# 1) HALAMAN LOCKSCREEN (AVENGERS TERMINAL)
+# ==========================================
+if st.session_state.current_user is None:
+    st.markdown(
+        """
+        <div class="hud-card">
+            <div class="arc-wrap">
+                <svg viewBox="0 0 100 100" width="74" height="74" xmlns="http://www.w3.org/2000/svg">
+                    <g class="arc-spin">
+                        <circle cx="50" cy="50" r="44" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="14 8" opacity="0.75"/>
+                        <circle cx="50" cy="50" r="35" fill="none" stroke="#7DD3FC" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.6"/>
+                    </g>
+                    <circle cx="50" cy="50" r="26" fill="rgba(14,165,233,0.12)" stroke="#38BDF8" stroke-width="2.5"/>
+                    <polygon points="50,31 66,60 34,60" fill="none" stroke="#E0F2FE" stroke-width="2.2" stroke-linejoin="round"/>
+                    <circle cx="50" cy="50" r="6" fill="#E0F2FE"/>
+                </svg>
+            </div>
+            <div class="hud-badge">● NEW YEAR INITIATIVE 2027 // LOCKED</div>
+            <div class="hud-title">¡Hola, Feliz año!</div>
+            <div class="hud-sub">Restricted terminal. Verify your identity to unlock your 2027 Miguel's briefing.</div>
+            <div class="hud-meta">
+                <span>SYS: <b class="hud-dot">ONLINE</b></span>
+                <span>ENC: <b class="hud-dot">MGL-117</b></span>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    with st.form("ny_login_form", border=False):
+        pwd = st.text_input(
+            "Enter Codename / Nickname",
+            type="password",
+            placeholder="Type your nickname...",
+        )
+        submitted = st.form_submit_button("Authenticate →")
+
+        if submitted:
+            user_key = find_user(pwd)
+            if user_key:
+                st.session_state.current_user = user_key
+                st.rerun()
+            else:
+                st.error("ACCESS DENIED — C'mon dude, do better.")
+
+# ==========================================
+# 2) HOME SCREEN SETELAH LOGIN
+# ==========================================
+else:
+    user = FRIENDS[st.session_state.current_user]
+    safe_nama = html.escape(user["nama"])
+    safe_code = html.escape(user.get("codename", "AGENT"))
+
+    st.markdown(
+        f"""
+        <div class="hud-card">
+            <div class="hud-badge granted">● ACCESS GRANTED // {safe_code}</div>
+            <div class="welcome-name">Halo <span class="welcome-accent">{safe_nama}</span>,<br>welcome.</div>
+            <div class="hud-sub">Identity verified. Happy New Year 2027 — file Wrapped khusus kamu siap ditampilkan di sini.</div>
+            <div class="hud-meta">
+                <span>STATUS: <b style="color:#34D399;">VERIFIED</b></span>
+                <span>SECTOR: <b class="hud-dot">2027</b></span>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown('<div class="btn-ghost">', unsafe_allow_html=True)
+    if st.button("← Switch Agent"):
+        st.session_state.current_user = None
+        st.rerun()
+    st.markdown("</div>", unsafe_allow_html=True)
