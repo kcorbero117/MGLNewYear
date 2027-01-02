@@ -547,7 +547,7 @@ FRIENDS = {
         "Ren, belakangan sibuk amat wkwk anw semoga tahun ini lu lebih santai hidupnya. Coba buat tarik nafas yang panjang and just enjoy life the way it is in the present. Shits are gon get heavy af tentunya apalagi makin dewasa tapi jangan selalu fokus ke yg negatif. Klo lu lagi capek banget, look back dan liat sejauh apa lu udh jalan. Paham lah ya maksud gua. Thx udh ada dan jadi bagian lngsoht semoga di tahun ini kita ber4 ga asing. Cheers to us all, cheers to the gang. Happy new year, and three big boom for goodluck. BOOM BOOM BOOM."
         ),
         "objective": "Semoga lu selalu sehat walafiat, selalu sabar ke LNGSOHT dan ke semua orang, dan semoga diberikan rejeki yang lebih dari yang lu inginkan. Cheers and peaceout, Ren.",
-        "toast_msg": "Jos? JIS. Good Luck di 2027, Peng, and May God be with you always. You'll gonna get to your destination someday, so pls never give up.",
+        "toast_msg": "Jos? JIS. Good Luck di 2027, Ren, and May God be with you always. You'll gonna get to your destination someday, so pls never give up.",
     },
     # RYAN
     "ryan": {
@@ -663,7 +663,82 @@ FRIENDS = {
         "objective": "Semoga lu selalu sehat walafiat, selalu sabar ke gua dan ryan dan ke semua orang, dan semoga diberikan rejeki yang lebih dari yang lu inginkan. Cheers and peaceout, Jer.",
         "toast_msg": "Jos? JIS. Good Luck di 2027, Jer, and May God be with you always. You'll gonna get to your destination someday, so pls never give up.",
     },
-
+    # JEJA
+    "jejuy": {
+        "nama": "Jeja",
+        "codename": "JEJA AMANDA",
+        "alias": ["jejuy", "jeja amanda", "amanda"],
+        "photo": "jeja.jpg",
+        "role": "Manusia paling antusias soal F1 dan Haerin (bro lurus cuma buat Haerin)",
+        "status": "ACTIVE • 2026 SURVIVOR",
+        "stats": [
+            ("2026 AWARD", "Best Yapper of the Year, kalau udah yap bisa banyak banget yang dia omongin"),
+            ("SIGNATURE LINE", '"SYALALALALA (niatnya buruk karena ngejek gua)"'),
+            ("CORE MEMORY", "Banyak tapi yang paling gua inget kalau jeja udh ngebuatin gua gambar, mulai dari yang burger dan kodok walaupun gua ga ngerti ngapa kodok"),
+        ],
+        "debrief": (
+        "Jeja amanda yang kerap gua sapa jejuy ini top 1 orang ngebalesnya jam 1 malem terus cekikikan sendiri kayaknya emg udh kena saraf lu ja. Tapi dibalik itu, banyak banget momen yang udh gua lewati bersama si jeja di 2026 mulai dari grup itu, kemudian dorm itu yang dramanya lucu mampus, all the late night talks, etc. Intinya si jeja jeja ini sobat gua banget dah. Ja, 2026 gonjang ganjing ya? Jangan lupa ada gua yg siap dengerij lu klo butuh. Gua harap lu kaga pernah gaenakan sama gua, keep being lu yg asu itu ja. 2027 ini semoga kerjaan lu makin santai dengan uang yang makin banyak, pun kalau mau lanjut kuliah semoga diterima di tempat yang lu pengenin selama ini. Things gon get harsh af ja, namanya jg pendewasaan, tapi gua berharap dan berdoa lu kuat melewatinya. Three big boom for good luck, ja. BOOM BOOM BOOM."
+        ),
+        "objective": "Semoga lu selalu sehat walafiat, selalu sabar ke gua dan ke semua orang, dan semoga diberikan rejeki yang lebih dari yang lu inginkan. Cheers and peaceout, Ja.",
+        "toast_msg": "Jos? JIS. Good Luck di 2027, Ja, and May God be with you always. You'll gonna get to your destination someday, so pls never give up.",
+    },
+    # NOYEL
+    "noyel": {
+        "nama": "NOYA",
+        "codename": "NOYA/ARKAEL",
+        "alias": ["Noya", "el", "yel", "arkael"],
+        "photo": "noyel.jpg",
+        "role": "Partner ngobrol ngolor ngidul jam 2 pagi di sepanjang 2026",
+        "status": "ACTIVE • 2026 SURVIVOR",
+        "stats": [
+            ("2026 AWARD", "Best Partner Bengong Bengong, soalnya ada kayaknya kita chatan cuma ngobrol nanya lagi bengong pakaga"),
+            ("SIGNATURE LINE", '"Mig nirmana gua ini nirmana gua itu"'),
+            ("CORE MEMORY", "Kalau sekarang sih gua inget lu sebagai manusia nirmana yel."),
+        ],
+        "debrief": (
+        "Noya noyel el apa ya el nya el? Wkwkwk udah lah ya lu selamanya noyel di otak gua. Nirmana gua mana el? Preng. Gua terharu dikit dah yel, dulu kayaknya nemenin lu dari jaman bengang bengong jam 2 malem saking gaada kerjaan nya kita sampe skrg lu udh sibuk terus walaupun gua yakin lu muak juga liat tugas. Tapi yel, liat dah? Lu udh sejauh ini jalannya yel. Nyang artinye apa? Artinye lu bisa jalan lebih jauh lagi yel. Nirmana nirmana brengsek itu gaakan ngestop lu yel. Gua yakin lu bisa. 2027 ini makin keren ya yel? Gua 100% yakin lu akan makin bersinar dan gua siap jadi salah satu temen yang nyaksiin lu sukses. Three big boom for good luck, ja. BOOM BOOM BOOM."
+        ),
+        "objective": "Semoga lu selalu sehat walafiat, selalu sabar ke gua dan ke semua orang, dan semoga diberikan rejeki yang lebih dari yang lu inginkan. Cheers and peaceout, Yel.",
+        "toast_msg": "Jos? JIS. Good Luck di 2027, Yels, and May God be with you always. You'll gonna get to your destination someday, so pls never give up.",
+    },
+    # ISHAERA
+    "sha": {
+        "nama": "Ishaera",
+        "codename": "OWYWYS",
+        "alias": ["owy", "snowy", "snowynter", "owysys", "owy"],
+        "photo": "ishaera.jpg",
+        "role": "Manusia yang selalu kemusuhan sama gua gatau kenapa",
+        "status": "ACTIVE • 2026 SURVIVOR",
+        "stats": [
+            ("2026 AWARD", "Best ENEMYFRIEND of the Year, karena seneng banget ngeblok gua ngebuli gua"),
+            ("SIGNATURE LINE", '"Kayaknya aku ketularan kamu stres deh duw (padahal emang dia stres sendiri tapi harus tuh nyalahin gua)"'),
+            ("CORE MEMORY", "Kalau lu udah gosip hahaha anjir all hell brakes loose."),
+        ],
+        "debrief": (
+        "Owywys anjay lama banget dah temenan kita ini. Wy, belakangan sibuk amat wkwk jadi kaga ngobrol ngolor ngidul kayak dulu. Anw semoga tahun ini lu lebih santai hidupnya. Coba buat tarik nafas yang panjang and just enjoy life the way it is in the present. Shits are gon get heavy af tentunya apalagi makin dewasa tapi jangan selalu fokus ke yg negatif. Klo lu lagi capek banget, look back dan liat sejauh apa lu udh jalan. Paham lah ya maksud gua. Thx udh ada dan semoga mimpi mimpi lu yang gede mulia dan tinggi itu tercapai. Gua beneran rooting for you wy. Cheers to you dan pacar lu (jaya jaya) dan happy new year, and three big boom for goodluck. BOOM BOOM BOOM."
+        ),
+        "objective": "Semoga lu selalu sehat walafiat, selalu sabar ke gua dan ke semua orang, dan semoga diberikan rejeki yang lebih dari yang lu inginkan. Cheers and peaceout, Sha.",
+        "toast_msg": "Jos? JIS. Good Luck di 2027, Sha, and May God be with you always. You'll gonna get to your destination someday, so pls never give up.",
+    },
+    # SHUBEY
+    "subet": {
+        "nama": "Shubey",
+        "codename": "SHUBET ADMIN MANIP",
+        "alias": ["shubey", "shubet", "subey", "admin manips", "admin manip", "partner manip", "partner manips"],
+        "photo": "shubey.jpg",
+        "role": "Sing paling alus wangi tangannya kalau soal ngedit mengedit (curiga ini orang betulan admin manips)",
+        "status": "ACTIVE • 2026 SURVIVOR",
+        "stats": [
+            ("2026 AWARD", "Best GURU MANIPS dan PARTNER MANIPS of the Year"),
+            ("SIGNATURE LINE", '"Bang gua udah lama ga mengasah skill gua, sebut siapa dan siapa buat manips cepetan"'),
+            ("CORE MEMORY", "WKWKWKWK Manips lu yang aldi taher itu paling gacor sampe sekarang bet kaga bisa digantiin."),
+        ],
+        "debrief": (
+        "Subetttt guru manips gua njir ini, beneran gua selamanya berterima kasih sama lu bet. Kapan kapan kita sparring lagi ya bet? Anw gua seneng dah reconnect sama lu bet walau lu belakangan sibuk amat (sampe lrp) wkwk anw semoga tahun ini lu lebih santai hidupnya. Bet, coba buat tarik nafas yang panjang and just enjoy life the way it is in the present. Shits are gon get heavy af tentunya apalagi makin dewasa tapi jangan selalu fokus ke yg negatif. Klo lu lagi capek banget, look back dan liat sejauh apa lu udh jalan. Paham lah ya maksud gua. Thx udh jadi subet, banyak ketawa gua thx to lu bet. Cheers to us both, cheers to the life we led. Happy new year, and three big boom for goodluck. BOOM BOOM BOOM."
+        ),
+        "objective": "Semoga lu selalu sehat walafiat, selalu sabar ke gua dan ke semua orang, dan semoga diberikan rejeki yang lebih dari yang lu inginkan. Cheers and peaceout, Bet.",
+        "toast_msg": "Jos? JIS. Good Luck di 2027, Bet, and May God be with you always. You'll gonna get to your destination someday, so pls never give up.",
+    },
     # BABYPING
     "babyping": {
         "nama": "Alaia Romanovna",
